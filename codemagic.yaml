@@ -134,8 +134,8 @@ workflows:
     artifacts:
       - build/app/outputs/bundle/release/app-release.aab
 
-  android-debug:
-    name: Android Debug (APK, for testing)
+  android-test-apk:
+    name: Android test APK (release mode, for testing only)
     max_build_duration: 90
     environment:
       flutter: 3.22.3
@@ -193,11 +193,11 @@ workflows:
             fi
             echo "Patched location: $f"
           done
-      - name: Build Debug APK
+      - name: Build release-mode APK
         script: |
-          flutter build apk --debug \
+          flutter build apk --release \
             --build-name=1.0.11 \
             --build-number=57 \
             --dart-define=RESEND_API_KEY=$RESEND_API_KEY
     artifacts:
-      - build/app/outputs/flutter-apk/app-debug.apk
+      - build/app/outputs/flutter-apk/app-release.apk
