@@ -3,12 +3,24 @@ import 'package:get/get.dart';
 
 import '../../../../common/ui.dart';
 import '../../../models/category_model.dart';
+import '../../../models/e_provider_model.dart';
 import '../../../models/e_service_model.dart';
 import '../../../repositories/e_service_repository.dart';
 
 enum CategoryFilter { ALL, AVAILABILITY, RATING, FEATURED, POPULAR }
 
+/// One provider and the services he offers in the current category.
+class ProviderGroup {
+  final EProvider provider;
+  final List<EService> services = [];
+  ProviderGroup(this.provider);
+}
+
 class CategoryController extends GetxController {
+  /// Services requested per page. The screen groups them by provider, so a
+  /// bigger page than the default 4 gives a useful number of provider cards.
+  static const int pageSize = 40;
+
   final category = new Category().obs;
   final selected = Rx<CategoryFilter>(CategoryFilter.ALL);
   final eServices = <EService>[].obs;
@@ -46,6 +58,18 @@ class CategoryController extends GetxController {
     }
   }
 
+  /// The loaded services grouped by provider, in the order they were returned.
+  List<ProviderGroup> get providerGroups {
+    final Map<String, ProviderGroup> groups = {};
+    for (final service in eServices) {
+      final provider = service.eProvider;
+      if (provider == null) continue;
+      final key = provider.id ?? '';
+      groups.putIfAbsent(key, () => ProviderGroup(provider)).services.add(service);
+    }
+    return groups.values.toList();
+  }
+
   bool isSelected(CategoryFilter filter) => selected == filter;
 
   void toggleSelected(CategoryFilter filter) {
@@ -66,22 +90,22 @@ class CategoryController extends GetxController {
       List<EService> _eServices = [];
       switch (filter) {
         case CategoryFilter.ALL:
-          _eServices = await _eServiceRepository.getAllWithPagination(categoryId, page: this.page.value);
+          _eServices = await _eServiceRepository.getAllWithPagination(categoryId, page: this.page.value, limit: pageSize);
           break;
         case CategoryFilter.FEATURED:
-          _eServices = await _eServiceRepository.getFeatured(categoryId, page: this.page.value);
+          _eServices = await _eServiceRepository.getFeatured(categoryId, page: this.page.value, limit: pageSize);
           break;
         case CategoryFilter.POPULAR:
-          _eServices = await _eServiceRepository.getPopular(categoryId, page: this.page.value);
+          _eServices = await _eServiceRepository.getPopular(categoryId, page: this.page.value, limit: pageSize);
           break;
         case CategoryFilter.RATING:
-          _eServices = await _eServiceRepository.getMostRated(categoryId, page: this.page.value);
+          _eServices = await _eServiceRepository.getMostRated(categoryId, page: this.page.value, limit: pageSize);
           break;
         case CategoryFilter.AVAILABILITY:
-          _eServices = await _eServiceRepository.getAvailable(categoryId, page: this.page.value);
+          _eServices = await _eServiceRepository.getAvailable(categoryId, page: this.page.value, limit: pageSize);
           break;
         default:
-          _eServices = await _eServiceRepository.getAllWithPagination(categoryId, page: this.page.value);
+          _eServices = await _eServiceRepository.getAllWithPagination(categoryId, page: this.page.value, limit: pageSize);
       }
       if (_eServices.isNotEmpty) {
         this.eServices.addAll(_eServices);

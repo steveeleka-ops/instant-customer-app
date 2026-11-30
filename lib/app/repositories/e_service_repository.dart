@@ -13,8 +13,8 @@ class EServiceRepository {
     this._laravelApiClient = Get.find<LaravelApiClient>();
   }
 
-  Future<List<EService>> getAllWithPagination(String categoryId, {int page = 1}) {
-    return _laravelApiClient.getAllEServicesWithPagination(categoryId, page);
+  Future<List<EService>> getAllWithPagination(String categoryId, {int page = 1, int limit = 4}) {
+    return _laravelApiClient.getAllEServicesWithPagination(categoryId, page, limit: limit);
   }
 
   Future<List<EService>> search(String keywords, List<String> categories,
@@ -38,20 +38,20 @@ class EServiceRepository {
     return _laravelApiClient.getRecommendedEServices();
   }
 
-  Future<List<EService>> getFeatured(String categoryId, {int page = 1}) {
-    return _laravelApiClient.getFeaturedEServices(categoryId, page);
+  Future<List<EService>> getFeatured(String categoryId, {int page = 1, int limit = 4}) {
+    return _laravelApiClient.getFeaturedEServices(categoryId, page, limit: limit);
   }
 
-  Future<List<EService>> getPopular(String categoryId, {int page = 1}) {
-    return _laravelApiClient.getPopularEServices(categoryId, page);
+  Future<List<EService>> getPopular(String categoryId, {int page = 1, int limit = 4}) {
+    return _laravelApiClient.getPopularEServices(categoryId, page, limit: limit);
   }
 
-  Future<List<EService>> getMostRated(String categoryId, {int page = 1}) {
-    return _laravelApiClient.getMostRatedEServices(categoryId, page);
+  Future<List<EService>> getMostRated(String categoryId, {int page = 1, int limit = 4}) {
+    return _laravelApiClient.getMostRatedEServices(categoryId, page, limit: limit);
   }
 
-  Future<List<EService>> getAvailable(String categoryId, {int page = 1}) {
-    return _laravelApiClient.getAvailableEServices(categoryId, page);
+  Future<List<EService>> getAvailable(String categoryId, {int page = 1, int limit = 4}) {
+    return _laravelApiClient.getAvailableEServices(categoryId, page, limit: limit);
   }
 
   Future<EService> get(String id) {

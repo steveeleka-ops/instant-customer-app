@@ -221,12 +221,12 @@ class LaravelApiClient extends GetxService with ApiClient {
   }
 
   Future<List<EService>> getAllEServicesWithPagination(
-      String categoryId, int page) async {
+      String categoryId, int page, {int limit = 4}) async {
     final _address = Get.find<SettingsService>().address.value;
     var _queryParameters = {
       'with': 'eProvider;eProvider.addresses;categories',
-      'limit': '4',
-      'offset': ((page - 1) * 4).toString()
+      'limit': limit.toString(),
+      'offset': ((page - 1) * limit).toString()
     };
     if (!_address.isUnknown()) {
       _queryParameters['myLat'] = _address.latitude.toString();
@@ -649,14 +649,14 @@ class LaravelApiClient extends GetxService with ApiClient {
   }
 
   Future<List<EService>> getFeaturedEServices(
-      String categoryId, int page) async {
+      String categoryId, int page, {int limit = 4}) async {
     final _address = Get.find<SettingsService>().address.value;
     var _queryParameters = {
       //'only': 'id;name;price;discount_price;price_unit;duration;has_media;total_reviews;rate',
       'with': 'eProvider;eProvider.addresses;categories',
       'searchJoin': 'and',
-      'limit': '4',
-      'offset': ((page - 1) * 4).toString()
+      'limit': limit.toString(),
+      'offset': ((page - 1) * limit).toString()
     };
 
     if (categoryId.length != 0) {
@@ -685,14 +685,14 @@ class LaravelApiClient extends GetxService with ApiClient {
   }
 
   Future<List<EService>> getPopularEServices(
-      String categoryId, int page) async {
+      String categoryId, int page, {int limit = 4}) async {
     final _address = Get.find<SettingsService>().address.value;
     var _queryParameters = {
       //'only': 'id;name;price;discount_price;price_unit;duration;has_media;total_reviews;rate',
       'with': 'eProvider;eProvider.addresses;categories',
       'rating': 'true',
-      'limit': '4',
-      'offset': ((page - 1) * 4).toString()
+      'limit': limit.toString(),
+      'offset': ((page - 1) * limit).toString()
     };
     if (!_address.isUnknown()) {
       _queryParameters['myLat'] = _address.latitude.toString();
@@ -716,14 +716,14 @@ class LaravelApiClient extends GetxService with ApiClient {
   }
 
   Future<List<EService>> getMostRatedEServices(
-      String categoryId, int page) async {
+      String categoryId, int page, {int limit = 4}) async {
     final _address = Get.find<SettingsService>().address.value;
     var _queryParameters = {
       //'only': 'id;name;price;discount_price;price_unit;duration;has_media;total_reviews;rate',
       'with': 'eProvider;eProvider.addresses;categories',
       'rating': 'true',
-      'limit': '4',
-      'offset': ((page - 1) * 4).toString()
+      'limit': limit.toString(),
+      'offset': ((page - 1) * limit).toString()
     };
     if (!_address.isUnknown()) {
       _queryParameters['myLat'] = _address.latitude.toString();
@@ -748,13 +748,13 @@ class LaravelApiClient extends GetxService with ApiClient {
   }
 
   Future<List<EService>> getAvailableEServices(
-      String categoryId, int page) async {
+      String categoryId, int page, {int limit = 4}) async {
     final _address = Get.find<SettingsService>().address.value;
     var _queryParameters = {
       'with': 'eProvider;eProvider.addresses;categories',
       'search': 'categories.id:$categoryId',
-      'limit': '4',
-      'offset': ((page - 1) * 4).toString()
+      'limit': limit.toString(),
+      'offset': ((page - 1) * limit).toString()
     };
     if (!_address.isUnknown()) {
       _queryParameters['myLat'] = _address.latitude.toString();

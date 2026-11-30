@@ -8,7 +8,7 @@ import '../../../providers/laravel_provider.dart';
 import '../../global_widgets/address_widget.dart';
 import '../../global_widgets/home_search_bar_widget.dart';
 import '../controllers/category_controller.dart';
-import '../widgets/services_list_widget.dart';
+import '../widgets/providers_list_widget.dart';
 import 'package:provider/provider.dart';
 class CategoryView extends GetView<CategoryController> {
   @override
@@ -158,7 +158,7 @@ class CategoryView extends GetView<CategoryController> {
               SliverToBoxAdapter(
                 child: Wrap(
                   children: [
-                    ServicesListWidget(),
+                    ProvidersListWidget(),
                   ],
                 ),
               ),
