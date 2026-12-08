@@ -104,7 +104,7 @@ class BookingOptionsPopupMenuWidget extends GetView<BookingsController> {
                 children: [
                   Icon(Icons.remove_circle_outline, color: Colors.redAccent),
                   Text(
-                    isLateCancel ? "Cancel (10% fee)".tr : "Cancel".tr,
+                    isLateCancel ? "Cancel (5% fee)".tr : "Cancel".tr,
                     style: TextStyle(color: Colors.redAccent),
                   ),
                 ],

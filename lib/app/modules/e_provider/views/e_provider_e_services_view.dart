@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../providers/laravel_provider.dart';
+import '../../../routes/app_routes.dart';
 import '../../global_widgets/home_search_bar_widget.dart';
 import '../controllers/e_services_controller.dart';
 import '../widgets/services_list_widget.dart';
@@ -92,6 +93,33 @@ class EProviderEServicesView extends GetView<EServicesController> {
                         })),
                   ),
                   ServicesListWidget(),
+                  // Quote request: for customers who did not find their service in this provider's list
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(20, 4, 20, 30),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => Get.toNamed(Routes.REQUEST_QUOTE, arguments: controller.eProvider.value),
+                      child: Container(
+                        padding: EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Get.theme.colorScheme.secondary.withOpacity(0.08),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Get.theme.colorScheme.secondary.withOpacity(0.4)),
+                        ),
+                        child: Row(children: [
+                          Icon(Icons.request_quote_outlined, color: Get.theme.colorScheme.secondary),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              "If you didn't find your service, click here for a quote".tr,
+                              style: Get.textTheme.bodyMedium?.merge(TextStyle(fontWeight: FontWeight.w600)),
+                            ),
+                          ),
+                          Icon(Icons.chevron_right, color: Get.theme.colorScheme.secondary),
+                        ]),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

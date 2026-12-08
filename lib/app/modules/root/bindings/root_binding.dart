@@ -5,6 +5,7 @@ import '../../bookings/controllers/booking_controller.dart';
 import '../../bookings/controllers/bookings_controller.dart';
 import '../../home/controllers/home_controller.dart';
 import '../../messages/controllers/messages_controller.dart';
+import '../../quotes/controllers/quotes_controller.dart';
 import '../../search/controllers/search_controller.dart';
 import '../controllers/root_controller.dart';
 
@@ -16,6 +17,9 @@ class RootBinding extends Bindings {
     );
     Get.put(HomeController(), permanent: true);
     Get.put(BookingsController(), permanent: true);
+    if (!Get.isRegistered<QuotesController>()) {
+      Get.put(QuotesController(), permanent: true);
+    }
 
     Get.lazyPut<BookingController>(
       () => BookingController(),

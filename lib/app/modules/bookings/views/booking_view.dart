@@ -8,6 +8,7 @@ import '../../../models/booking_model.dart';
 import '../../../providers/laravel_provider.dart';
 import '../controllers/booking_controller.dart';
 import '../widgets/booking_actions_widget.dart';
+import '../widgets/booking_adjustment_card_widget.dart';
 import '../widgets/booking_row_widget.dart';
 import '../widgets/booking_status_timeline_widget.dart';
 import '../widgets/booking_til_widget.dart';
@@ -76,6 +77,7 @@ class BookingView extends GetView<BookingController> {
                     Obx(() {
                       return buildContactCustomer(controller.booking.value);
                     }),
+                    BookingAdjustmentCardWidget(),
                     // Status timeline
                     Obx(() {
                       if (controller.booking.value.status == null)

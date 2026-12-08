@@ -10,6 +10,7 @@ import '../../routes/app_routes.dart';
 import '../../services/auth_service.dart';
 import '../../services/settings_service.dart';
 import '../custom_pages/views/custom_page_drawer_link_widget.dart';
+import '../quotes/controllers/quotes_controller.dart';
 import '../root/controllers/root_controller.dart' show RootController;
 import 'drawer_link_widget.dart';
 
@@ -186,6 +187,26 @@ class MainDrawerWidget extends StatelessWidget {
               Get.offAndToNamed(Routes.NOTIFICATIONS);
             },
           ),
+          Builder(builder: (context) {
+            // refresh the "new" badge each time the menu is built
+            final quotesController = Get.find<QuotesController>();
+            Future.microtask(() => quotesController.refreshBadge());
+            return DrawerLinkWidget(
+              icon: Icons.request_quote_outlined,
+              text: "Quotes",
+              trailing: Obx(() => quotesController.newCount.value > 0
+                  ? Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(color: Colors.red, borderRadius: BorderRadius.circular(10)),
+                      child: Text('${quotesController.newCount.value}',
+                          style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                    )
+                  : SizedBox()),
+              onTap: (e) async {
+                await Get.offAndToNamed(Routes.QUOTES);
+              },
+            );
+          }),
           DrawerLinkWidget(
             icon: Icons.favorite_outline,
             text: "Favorites",

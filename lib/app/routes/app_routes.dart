@@ -39,6 +39,8 @@ class Routes {
   static const FLUTTERWAVE = '/flutterwave';
   static const CASH = '/cash';
   static const WALLET = '/wallet';
+  static const QUOTES = '/quotes';
+  static const REQUEST_QUOTE = '/request_quote';
   static const CUSTOM_PAGES = '/custom_pages';
   static const GALLERY = '/gallery';
   static const WALLETS = '/wallets';

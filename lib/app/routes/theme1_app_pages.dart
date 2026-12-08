@@ -57,6 +57,8 @@ import '../modules/settings/views/theme_mode_view.dart';
 import '../modules/wallets/bindings/wallets_binding.dart';
 import '../modules/wallets/views/wallet_form_view.dart';
 import '../modules/wallets/views/wallets_view.dart';
+import '../modules/quotes/views/quotes_view.dart';
+import '../modules/quotes/views/request_quote_view.dart';
 import 'app_routes.dart';
 
 class Theme1AppPages {
@@ -179,6 +181,16 @@ class Theme1AppPages {
         name: Routes.E_PROVIDER_E_SERVICES,
         page: () => EProviderEServicesView(),
         binding: EProviderBinding()),
+    GetPage(
+        name: Routes.QUOTES,
+        page: () => QuotesView(),
+        binding: RootBinding(),
+        middlewares: [AuthMiddleware()]),
+    GetPage(
+        name: Routes.REQUEST_QUOTE,
+        page: () => RequestQuoteView(),
+        binding: RootBinding(),
+        middlewares: [AuthMiddleware()]),
     GetPage(
         name: Routes.BOOKING,
         page: () => BookingView(),

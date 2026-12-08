@@ -215,7 +215,7 @@ class BookingActionsWidget extends GetView<BookingController> {
                 MaterialButton(
                   onPressed: () {
                     if (isLateCancel) {
-                      // 10% fee warning
+                      // 5% fee warning
                       Get.dialog(LateCancelDialog(
                         totalAmount: _booking.value.getTotal(),
                         onConfirm: () {
@@ -311,7 +311,7 @@ class FreeCancelDialog extends StatelessWidget {
   }
 }
 
-// --- Cancel Dialog (10% fee) --------------------------------------------
+// --- Cancel Dialog (5% fee) --------------------------------------------
 
 class LateCancelDialog extends StatelessWidget {
   final double? totalAmount;
@@ -322,7 +322,7 @@ class LateCancelDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double fee = (totalAmount ?? 0) * 0.10;
+    final double fee = (totalAmount ?? 0) * 0.05;
     final String feeStr = fee.toStringAsFixed(2);
     final String totalStr = (totalAmount ?? 0).toStringAsFixed(2);
 
@@ -352,7 +352,7 @@ class LateCancelDialog extends StatelessWidget {
             ),
             SizedBox(height: 12),
             Text(
-              "Your provider is already on the way. Cancelling now will incur a 10% cancellation fee.",
+              "Your provider is already on the way. Cancelling now will incur a 5% cancellation fee.",
               style: TextStyle(fontSize: 14),
             ),
             SizedBox(height: 12),
@@ -367,7 +367,7 @@ class LateCancelDialog extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Cancellation fee (10%)",
+                  Text("Cancellation fee (5%)",
                       style: TextStyle(fontSize: 13)),
                   Text(
                     "\$$feeStr",

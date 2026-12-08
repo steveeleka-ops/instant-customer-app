@@ -9,11 +9,13 @@ class DrawerLinkWidget extends StatelessWidget {
   final IconData? icon;
   final String? text;
   final ValueChanged<void>? onTap;
+  final Widget? trailing;
   const DrawerLinkWidget({
     Key? key,
     this.icon,
     this.text,
     this.onTap,
+    this.trailing,
   }) : super(key: key);
 
   @override
@@ -39,6 +41,7 @@ class DrawerLinkWidget extends StatelessWidget {
             Expanded(
               child: Text((text ?? '').tr, style: Get.textTheme.bodyMedium?.merge(TextStyle(fontSize: 14))),
             ),
+            if (trailing != null) trailing!,
           ],
         ),
       ),

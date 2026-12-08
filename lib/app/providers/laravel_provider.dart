@@ -9,8 +9,10 @@ import 'package:get/get.dart';
 import '../../common/uuid.dart';
 import '../models/address_model.dart';
 import '../models/award_model.dart';
+import '../models/booking_adjustment_model.dart';
 import '../models/booking_model.dart';
 import '../models/booking_status_model.dart';
+import '../models/quote_model.dart';
 import '../models/category_model.dart';
 import '../models/coupon_model.dart';
 import '../models/custom_page_model.dart';
@@ -1646,5 +1648,101 @@ class LaravelApiClient extends GetxService with ApiClient {
       throw new Exception(
           "Unfortunately our service isn't available at your location yet. Try a different location.");
     }
+  }
+
+  // ---------------------------------------------------------------- quotes & bill adjustments
+
+  /// Business-rule errors come back as HTTP 404 + {success:false, message}, which dio raises as an exception.
+  Exception _apiError(Object e) {
+    if (e is dio.DioError) {
+      final data = e.response?.data;
+      if (data is Map && data['message'] != null) {
+        return Exception(data['message'].toString());
+      }
+      return Exception("Network error. Please try again.");
+    }
+    if (e is Exception) {
+      return Exception(e.toString().replaceFirst('Exception: ', ''));
+    }
+    return Exception(e.toString());
+  }
+
+  Future<dynamic> _quoteCall(String method, String path, {Map<String, dynamic>? body}) async {
+    if (!authService.isAuth) {
+      throw new Exception("You don't have the permission to access to this area!".tr);
+    }
+    Uri _uri = getApiBaseUri(path).replace(queryParameters: {'api_token': authService.apiToken});
+    printUri(StackTrace.current, _uri);
+    try {
+      dio.Response response;
+      final opts = dio.Options();
+      if (method == 'POST') {
+        response = await _httpClient.postUri(_uri, data: body ?? {}, options: opts);
+      } else {
+        response = await _httpClient.getUri(_uri, options: opts);
+      }
+      if (response.data is! Map) {
+        // e.g. the server doesn't know this route yet (it answers with a web page instead of JSON)
+        throw new Exception("This feature is not available yet. Please try again later.");
+      }
+      if (response.data['success'] == true) {
+        return response.data['data'];
+      }
+      throw new Exception(response.data['message']);
+    } catch (e) {
+      throw _apiError(e);
+    }
+  }
+
+  Future<QuoteRequest> createQuote(Map<String, dynamic> body) async {
+    final data = await _quoteCall('POST', 'quotes', body: body);
+    return QuoteRequest.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  Future<List<QuoteRequest>> getQuotes() async {
+    final data = await _quoteCall('GET', 'quotes');
+    return (data as List).map<QuoteRequest>((o) => QuoteRequest.fromJson(Map<String, dynamic>.from(o))).toList();
+  }
+
+  Future<int> getQuotesNewCount() async {
+    final data = await _quoteCall('GET', 'quotes/count_new');
+    return int.tryParse((data['count'] ?? 0).toString()) ?? 0;
+  }
+
+  Future<QuoteRequest> getQuote(String id) async {
+    final data = await _quoteCall('GET', 'quotes/$id');
+    return QuoteRequest.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  /// Accepts the quote. Returns the id of the (hidden) service created at the quoted price.
+  Future<String> acceptQuote(String id) async {
+    final data = await _quoteCall('POST', 'quotes/$id/accept');
+    final svc = data['e_service'];
+    if (svc is Map && svc['id'] != null) {
+      return svc['id'].toString();
+    }
+    throw new Exception("Could not open the booking for this quote. Please try again.");
+  }
+
+  Future<QuoteRequest> declineQuote(String id) async {
+    final data = await _quoteCall('POST', 'quotes/$id/decline');
+    return QuoteRequest.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  Future<List<BookingAdjustment>> getBookingAdjustments(String bookingId) async {
+    final data = await _quoteCall('GET', 'bookings/$bookingId/adjustments');
+    final list = data['adjustments'];
+    if (list is! List) return [];
+    return list.map<BookingAdjustment>((o) => BookingAdjustment.fromJson(Map<String, dynamic>.from(o))).toList();
+  }
+
+  Future<BookingAdjustment> approveAdjustment(String adjustmentId) async {
+    final data = await _quoteCall('POST', 'adjustments/$adjustmentId/approve');
+    return BookingAdjustment.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  Future<BookingAdjustment> declineAdjustment(String adjustmentId) async {
+    final data = await _quoteCall('POST', 'adjustments/$adjustmentId/decline');
+    return BookingAdjustment.fromJson(Map<String, dynamic>.from(data));
   }
 }

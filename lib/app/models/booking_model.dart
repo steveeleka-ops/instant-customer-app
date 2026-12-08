@@ -33,6 +33,7 @@ class Booking extends Model {
   Payment? payment;
   DateTime? created_at;
   String? recurrence;
+  double adjustmentAmount = 0.0;
 
   Booking(
       {this.id,
@@ -76,6 +77,7 @@ class Booking extends Model {
     endsAt = dateFromJson(json, 'ends_at', defaultValue: null);
     created_at = dateFromJson(json, 'created_at', defaultValue: null);
     recurrence = stringFromJson(json, 'recurrence');
+    adjustmentAmount = doubleFromJson(json, 'adjustment_amount');
   }
 
   Map<String, dynamic> toJson() {
@@ -198,6 +200,9 @@ class Booking extends Model {
     } catch (e) {
       debugPrint("Exception: $e");
     }
+    // approved bill adjustments (server: bookings.adjustment_amount)
+    total += adjustmentAmount;
+    if (total < 0) total = 0;
     return total;
   }
 
