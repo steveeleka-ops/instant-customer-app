@@ -885,6 +885,10 @@ class LaravelApiClient extends GetxService with ApiClient {
   }
 
   Future<List<Booking>> getBookings(String statusId, int page) async {
+    // Not signed in: the server answers with the HTML login page, which used to show an "Error" toast at launch.
+    if (!authService.isAuth) {
+      return <Booking>[];
+    }
     var _queryParameters = {
       'with': 'bookingStatus;payment;payment.paymentStatus',
       'api_token': authService.apiToken,
