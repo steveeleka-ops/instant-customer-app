@@ -79,7 +79,7 @@ class _RequestQuoteViewState extends State<RequestQuoteView> {
     });
     if (!mounted) return;
     setState(() => _busy = false);
-    if (ok) Get.back();
+    if (ok) Navigator.of(context).pop(); // not Get.back(): it would close the confirmation snackbar instead of the page
   }
 
   Widget _timingChip(String value, String label) {
