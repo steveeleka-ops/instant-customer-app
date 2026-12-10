@@ -6,6 +6,8 @@ import '../../../../common/ui.dart';
 import '../../../models/address_model.dart';
 import '../../../models/category_model.dart';
 import '../../../models/e_service_model.dart';
+import '../../../models/home_partners_model.dart';
+import '../../../repositories/home_partners_repository.dart';
 import '../../../models/slide_model.dart';
 import '../../../repositories/category_repository.dart';
 import '../../../repositories/e_service_repository.dart';
@@ -31,6 +33,8 @@ class HomeController extends GetxController {
   final eServices = <EService>[].obs;
   final categories = <Category>[].obs;
   final featured = <Category>[].obs;
+  // Provider of the Week + Home Partners (sponsors). null = nothing to show.
+  final partnersData = Rxn<HomePartnersData>();
 
   HomeController() {
     _sliderRepo = new SliderRepository();
@@ -50,6 +54,7 @@ class HomeController extends GetxController {
     await getCategories();
     await getFeatured();
     await getRecommendedEServices();
+    await getHomePartners();
     Get.find<RootController>().getNotificationsCount();
     if (showMessage) {
       Get.showSnackbar(
@@ -137,6 +142,15 @@ class HomeController extends GetxController {
       featured.assignAll(await _categoryRepository.getFeatured());
     } catch (e) {
       Get.showSnackbar(Ui.ErrorSnackBar(message: e.toString()));
+    }
+  }
+
+  /// Sponsors are optional content: a failure here must never show an error to the customer.
+  Future getHomePartners() async {
+    try {
+      partnersData.value = await HomePartnersRepository().get();
+    } catch (e) {
+      Get.log('home partners not loaded: $e');
     }
   }
 

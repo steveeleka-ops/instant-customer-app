@@ -16,6 +16,8 @@ import '../../global_widgets/home_search_bar_widget.dart';
 import '../../global_widgets/notifications_button_widget.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/categories_carousel_widget.dart';
+import '../widgets/home_partners_widget.dart';
+import '../widgets/provider_of_the_week_widget.dart';
 import '../widgets/recommended_carousel_widget.dart';
 import '../widgets/slide_item_widget.dart';
 
@@ -109,6 +111,7 @@ class Home2View extends GetView<HomeController> {
               child: Wrap(
                 children: [
                   AddressWidget(),
+                  SizedBox(width: double.infinity, child: ProviderOfTheWeekWidget()),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                     child: Row(
@@ -163,6 +166,7 @@ class Home2View extends GetView<HomeController> {
                     ),
                   ),
                   RecommendedCarouselWidget(),
+                  SizedBox(width: double.infinity, child: HomePartnersWidget()),
                 ],
               ),
             )

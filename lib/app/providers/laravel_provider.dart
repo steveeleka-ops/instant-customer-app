@@ -23,6 +23,7 @@ import '../models/faq_category_model.dart';
 import '../models/faq_model.dart';
 import '../models/favorite_model.dart';
 import '../models/gallery_model.dart';
+import '../models/home_partners_model.dart';
 import '../models/notification_model.dart';
 import '../models/option_group_model.dart';
 import '../models/payment_method_model.dart';
@@ -854,6 +855,31 @@ class LaravelApiClient extends GetxService with ApiClient {
           .toList();
     } else {
       throw new Exception(response.data['message']);
+    }
+  }
+
+  /// Home screen: Provider of the Week + Home Partners (public, no login). all=true returns every active partner.
+  Future<HomePartnersData> getHomePartners({bool all = false}) async {
+    Uri _uri = getApiBaseUri("home_partners");
+    if (all) {
+      _uri = _uri.replace(queryParameters: {'all': '1'});
+    }
+    var response = await _httpClient.getUri(_uri, options: _optionsNetwork);
+    final body = response.data;
+    if (body is Map && body['success'] == true && body['data'] is Map) {
+      return HomePartnersData.fromJson(Map<String, dynamic>.from(body['data']));
+    } else {
+      throw new Exception('Home partners are not available');
+    }
+  }
+
+  /// A customer tapped a sponsor card. Fire and forget: never shows an error.
+  Future<void> trackPartnerClick(String partnerId) async {
+    try {
+      Uri _uri = getApiBaseUri("home_partners/$partnerId/click");
+      await _httpClient.postUri(_uri, options: _optionsNetwork);
+    } catch (e) {
+      // ignore
     }
   }
 
