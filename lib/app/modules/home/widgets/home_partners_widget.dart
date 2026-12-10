@@ -21,8 +21,8 @@ class HomePartnersWidget extends GetWidget<HomeController> {
       final showViewAll = d.totalPartners > d.partners.length;
 
       return Container(
-        margin: EdgeInsets.fromLTRB(12, 10, 12, 20),
-        padding: EdgeInsets.only(top: 14, bottom: 14),
+        margin: EdgeInsets.fromLTRB(12, 6, 12, 14),
+        padding: EdgeInsets.only(top: 10, bottom: 10),
         decoration: BoxDecoration(
           color: accent.withOpacity(0.08),
           borderRadius: BorderRadius.circular(22),
@@ -35,13 +35,13 @@ class HomePartnersWidget extends GetWidget<HomeController> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.location_on, color: accent, size: 24),
+                  Icon(Icons.location_on, color: accent, size: 20),
                   SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(d.sectionTitle, style: Get.textTheme.headlineMedium?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87))),
+                        Text(d.sectionTitle, style: Get.textTheme.titleLarge?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87, fontSize: 17))),
                         if (d.sectionSubtitle.trim().isNotEmpty)
                           Text(d.sectionSubtitle, style: Get.textTheme.bodySmall),
                       ],
@@ -58,18 +58,18 @@ class HomePartnersWidget extends GetWidget<HomeController> {
                 ],
               ),
             ),
-            SizedBox(height: 12),
+            SizedBox(height: 8),
             SizedBox(
-              height: 244,
+              height: 208,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.symmetric(horizontal: 14),
                 itemCount: d.partners.length + 1,
                 itemBuilder: (_, index) {
                   if (index < d.partners.length) {
-                    return PartnerCard(partner: d.partners[index], width: 190, height: 240);
+                    return PartnerCard(partner: d.partners[index], width: 165, height: 204);
                   }
-                  return PartnerCtaCard(cta: d.cta, width: 190, height: 240);
+                  return PartnerCtaCard(cta: d.cta, width: 165, height: 204);
                 },
               ),
             ),
@@ -87,7 +87,7 @@ class PartnerCard extends StatelessWidget {
   final double? height;
   final double imageHeight;
 
-  PartnerCard({required this.partner, this.width, this.height, this.imageHeight = 118});
+  PartnerCard({required this.partner, this.width, this.height, this.imageHeight = 96});
 
   Widget _chip(String text, {bool muted = false}) {
     return Container(
@@ -163,7 +163,7 @@ class PartnerCard extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(10, 8, 10, 8),
+              padding: EdgeInsets.fromLTRB(9, 7, 9, 7),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -172,7 +172,7 @@ class PartnerCard extends StatelessWidget {
                     partner.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Get.textTheme.titleMedium?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87, height: 1.15)),
+                    style: Get.textTheme.titleMedium?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87, height: 1.15, fontSize: 14)),
                   ),
                   if (partner.businessType != null)
                     Padding(
@@ -186,7 +186,7 @@ class PartnerCard extends StatelessWidget {
                         partner.offer!,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: Get.textTheme.bodyMedium?.merge(TextStyle(color: accent, fontWeight: FontWeight.w600)),
+                        style: Get.textTheme.bodyMedium?.merge(TextStyle(color: accent, fontWeight: FontWeight.w600, fontSize: 12)),
                       ),
                     ),
                 ],
@@ -219,17 +219,17 @@ class PartnerCtaCard extends StatelessWidget {
         child: CustomPaint(
           painter: _DashedRRectPainter(color: accent.withOpacity(0.55)),
           child: Container(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(14),
             alignment: AlignmentDirectional.centerStart,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(cta.title, style: Get.textTheme.titleLarge?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87))),
+                Text(cta.title, style: Get.textTheme.titleLarge?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87, fontSize: 16))),
                 SizedBox(height: 8),
-                Text(cta.text, style: Get.textTheme.bodyMedium),
+                Text(cta.text, style: Get.textTheme.bodyMedium?.merge(TextStyle(fontSize: 12))),
                 SizedBox(height: 14),
-                Text('${cta.button} →', style: TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 15)),
+                Text('${cta.button} →', style: TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 13)),
               ],
             ),
           ),

@@ -29,8 +29,8 @@ class ProviderOfTheWeekWidget extends GetWidget<HomeController> {
       return GestureDetector(
         onTap: open,
         child: Container(
-          height: 170,
-          margin: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          height: 150,
+          margin: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
           decoration: BoxDecoration(
             color: accent.withOpacity(0.08),
             borderRadius: BorderRadius.circular(20),
@@ -63,37 +63,37 @@ class ProviderOfTheWeekWidget extends GetWidget<HomeController> {
               Expanded(
                 flex: 6,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                         decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(6)),
                         child: Text(
                           s.badge,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 0.4),
+                          style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold, letterSpacing: 0.4),
                         ),
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: 5),
                       Text(
                         s.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: Get.textTheme.titleLarge?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87, height: 1.1)),
+                        style: Get.textTheme.titleMedium?.merge(TextStyle(fontWeight: FontWeight.w800, color: Colors.black87, height: 1.1, fontSize: 16)),
                       ),
                       if (subtitle.isNotEmpty) ...[
-                        SizedBox(height: 4),
+                        SizedBox(height: 2),
                         Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: Get.textTheme.bodySmall),
                       ],
                       if (s.rate > 0) ...[
-                        SizedBox(height: 4),
+                        SizedBox(height: 2),
                         Row(
                           children: [
-                            Icon(Icons.star, color: Colors.amber, size: 18),
+                            Icon(Icons.star, color: Colors.amber, size: 16),
                             SizedBox(width: 4),
                             Text(
                               s.rate.toStringAsFixed(1) + (s.totalReviews > 0 ? '  (${s.totalReviews})' : ''),
@@ -102,16 +102,16 @@ class ProviderOfTheWeekWidget extends GetWidget<HomeController> {
                           ],
                         ),
                       ],
-                      SizedBox(height: 10),
+                      SizedBox(height: 6),
                       SizedBox(
                         width: double.infinity,
-                        height: 38,
+                        height: 30,
                         child: MaterialButton(
                           onPressed: open,
                           elevation: 0,
                           color: accent,
                           shape: StadiumBorder(),
-                          child: Text(s.button, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                          child: Text(s.button, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
                         ),
                       ),
                     ],
